@@ -1,33 +1,69 @@
 {
     "name": "otp-override-app",
     "private": true,
-    "version": "0.0.0",
+    "version": "1.0.0",
     "type": "module",
+    "description": "🔐 Advanced OTP Override Application with AI detection, analytics, and real-time sync",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-        "preview": "vite preview"
+      "dev": "vite",
+      "build": "vite build",
+      "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+      "preview": "vite preview",
+      "server": "node server.js",
+      "dev:all": "concurrently \"npm run dev\" \"npm run server\"",
+      "build:extension": "vite build --outDir extension-dist",
+      "analyze": "source-map-explorer dist/assets/*.js"
     },
     "dependencies": {
-        "@emotion/react": "^11.11.1",
-        "@emotion/styled": "^11.11.0",
-        "@mui/icons-material": "^5.14.19",
-        "@mui/material": "^5.14.19",
-        "axios": "^1.18.0",
-        "framer-motion": "^12.40.0",
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0",
-        "react-hot-toast": "^2.4.1"
+      "@emotion/react": "^11.11.1",
+      "@emotion/styled": "^11.11.0",
+      "@mui/icons-material": "^5.14.19",
+      "@mui/material": "^5.14.19",
+      "@mui/x-data-grid": "^6.18.0",
+      "axios": "^1.18.0",
+      "concurrently": "^8.2.2",
+      "cors": "^2.8.5",
+      "express": "^4.18.2",
+      "framer-motion": "^12.40.0",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "react-hot-toast": "^2.4.1",
+      "react-window": "^1.8.9",
+      "recharts": "^2.8.0",
+      "ws": "^8.14.2"
     },
     "devDependencies": {
-        "@types/react": "^18.2.43",
-        "@types/react-dom": "^18.2.17",
-        "@vitejs/plugin-react": "^4.2.1",
-        "eslint": "^8.55.0",
-        "eslint-plugin-react": "^7.33.2",
-        "eslint-plugin-react-hooks": "^4.6.0",
-        "eslint-plugin-react-refresh": "^0.4.5",
-        "vite": "^5.0.8"
-    }
-}
+      "@types/react": "^18.2.43",
+      "@types/react-dom": "^18.2.17",
+      "@vitejs/plugin-react": "^4.2.1",
+      "eslint": "^8.55.0",
+      "eslint-plugin-react": "^7.33.2",
+      "eslint-plugin-react-hooks": "^4.6.0",
+      "eslint-plugin-react-refresh": "^0.4.5",
+      "source-map-explorer": "^2.5.3",
+      "vite": "^5.0.8"
+    },
+    "engines": {
+      "node": ">=14.0.0"
+    },
+    "author": "Roo-Master",
+    "license": "MIT",
+    "keywords": [
+      "otp",
+      "2fa",
+      "authentication",
+      "security",
+      "auto-fill",
+      "browser-extension",
+      "react",
+      "material-ui"
+    ],
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Roo-Master/otp-override-app.git"
+    },
+    "bugs": {
+      "url": "https://github.com/Roo-Master/otp-override-app/issues"
+    },
+    "homepage": "https://github.com/Roo-Master/otp-override-app#readme"
+  }

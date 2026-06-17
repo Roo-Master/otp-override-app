@@ -1,0 +1,37 @@
+{
+    "manifest_version": 3,
+    "name": "OTP Auto Override Pro",
+    "version": "1.0.0",
+    "description": "Advanced OTP detection and auto-fill for any website",
+    "permissions": [
+        "activeTab",
+        "storage",
+        "scripting",
+        "webNavigation",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "action": {
+        "default_popup": "extension/popup.html",
+        "default_icon": {
+            "16": "extension/icons/icon16.png",
+            "48": "extension/icons/icon48.png",
+            "128": "extension/icons/icon128.png"
+        }
+    },
+    "background": {
+        "service_worker": "extension/background.js"
+    },
+    "content_scripts": [{
+        "matches": ["<all_urls>"],
+        "js": ["extension/content.js"],
+        "run_at": "document_idle"
+    }],
+    "options_page": "extension/options.html",
+    "web_accessible_resources": [{
+        "resources": ["extension/*"],
+        "matches": ["<all_urls>"]
+    }]
+}

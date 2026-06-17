@@ -1,0 +1,22 @@
+.otp-card {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.otp-card.used {
+    opacity: 0.6;
+    filter: grayscale(0.3);
+}
+
+.otp-card .MuiChip-root {
+    font-weight: 600;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 600px) {
+    .otp-card .MuiTypography-h3 {
+        font-size: 2rem !important;
+    }
+}

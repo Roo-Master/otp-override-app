@@ -1,0 +1,198 @@
+.otp-card-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.otp-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer;
+}
+
+.otp-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.otp-card:hover::before {
+    opacity: 1;
+}
+
+.otp-card.used {
+    opacity: 0.7;
+    filter: grayscale(0.3);
+}
+
+.otp-card.used::before {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+    opacity: 1;
+}
+
+.otp-card.highlighted {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 2px #667eea, 0 8px 32px rgba(102, 126, 234, 0.3) !important;
+}
+
+.otp-card.expiring {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(255, 152, 0, 0);
+    }
+}
+
+.otp-card .MuiCardContent-root {
+    padding-bottom: 8px !important;
+}
+
+.otp-card .MuiCardActions-root {
+    padding: 0 8px 8px 8px !important;
+}
+
+.otp-card .copy-hint {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.otp-card:hover .copy-hint {
+    opacity: 1;
+}
+
+
+/* Animation for status changes */
+
+.otp-card .MuiChip-root {
+    transition: all 0.3s;
+}
+
+.otp-card .MuiChip-root:hover {
+    transform: scale(1.05);
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 600px) {
+    .otp-card .MuiTypography-h3 {
+        font-size: 2rem !important;
+    }
+    .otp-card .MuiCardActions-root {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* Dark mode support */
+
+@media (prefers-color-scheme: dark) {
+    .otp-card {
+        background: #1e1e1e !important;
+    }
+    .otp-card.used {
+        background: #2a2a2a !important;
+    }
+}
+
+
+/* Compact mode */
+
+.otp-card.compact {
+    padding: 8px;
+}
+
+.otp-card.compact .MuiCardContent-root {
+    padding: 8px !important;
+}
+
+.otp-card.compact .MuiCardActions-root {
+    padding: 4px !important;
+}
+
+
+/* Loading shimmer effect */
+
+.otp-card.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.otp-card.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Tooltip custom styles */
+
+.MuiTooltip-tooltip {
+    font-size: 0.75rem !important;
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+
+/* Dialog custom styles */
+
+.MuiDialog-paper {
+    border-radius: 16px !important;
+}
+
+.MuiDialogTitle-root {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.MuiDialogTitle-root .MuiTypography-root {
+    color: white;
+}
+
+
+/* Snackbar custom styles */
+
+.MuiAlert-filledSuccess {
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+}
+
+.MuiAlert-filledError {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+}
+
+.MuiAlert-filledInfo {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+}
+
+.MuiAlert-filledWarning {
+    background: linear-gradient(135deg, #f39c12, #e67e22) !important;
+}

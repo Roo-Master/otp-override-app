@@ -1061,7 +1061,7 @@ const OTPOverride = () => {
     severity = { snackbar.severity }
     variant = "filled" > { snackbar.message } <
         /Alert> < /
-        Snackbar > <
+    Snackbar > <
         /Box>
 );
 };

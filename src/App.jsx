@@ -92,22 +92,22 @@ function App() {
 
         { /* Tabs */ } <
         Box sx = {
-            { borderBottom: 1, borderColor: 'divider', mb: 3 } } >
+            { borderBottom: 1, borderColor: "divider", mb: 3 } } >
         <
         Tabs value = { tab }
         onChange = { handleTabChange }
         variant = "fullWidth"
         sx = {
             {
-                '& .MuiTab-root': {
+                "& .MuiTab-root": {
                     fontWeight: 600,
-                    fontSize: '1rem',
+                    fontSize: "1rem",
                 },
-                '& .Mui-selected': {
-                    color: '#667eea',
+                "& .Mui-selected": {
+                    color: "#667eea",
                 },
-                '& .MuiTabs-indicator': {
-                    backgroundColor: '#667eea',
+                "& .MuiTabs-indicator": {
+                    backgroundColor: "#667eea",
                 },
             }
         } >
